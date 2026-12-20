@@ -27,13 +27,22 @@ const { title, showNavbar = true } = Astro.props;
     
     <style is:global>
       .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        @apply py-14 md:py-20;
       }
-      .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
+
+      @media (prefers-reduced-motion: no-preference) {
+        .reveal.reveal-pending:not(:focus-within) {
+          opacity: 0;
+        }
+        .reveal.reveal-pending:not(:focus-within) > * {
+          transform: translateY(12px);
+        }
+        .reveal.active {
+          transition: opacity 400ms ease-out;
+        }
+        .reveal.active > * {
+          transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
       }
 
       @keyframes fadeUp {
@@ -47,6 +56,13 @@ const { title, showNavbar = true } = Astro.props;
       .delay-100 { animation-delay: 0.1s; }
       .delay-200 { animation-delay: 0.2s; }
       .delay-300 { animation-delay: 0.3s; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-animate {
+          opacity: 1;
+          animation: none;
+        }
+      }
 
       /* Staggered Reveal Animation */
       .stagger-item {

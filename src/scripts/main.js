@@ -115,16 +115,24 @@ function initPage() {
     });
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-      }
-    });
-  }, { threshold: 0.1 });
+  const revealLead = 64;
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
 
-  document.querySelectorAll('.reveal').forEach((section) => {
-    observer.observe(section);
+      entry.target.classList.replace('reveal-pending', 'active');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: `0px 0px ${revealLead}px 0px` });
+
+  document.querySelectorAll('.reveal:not(.active, .reveal-pending)').forEach((section) => {
+    if (section.getBoundingClientRect().top <= window.innerHeight + revealLead) {
+      section.classList.add('active');
+      return;
+    }
+
+    section.classList.add('reveal-pending');
+    revealObserver.observe(section);
   });
 
   // Track scroll direction for nav link underline animation
