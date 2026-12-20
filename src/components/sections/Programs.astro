@@ -1,3 +1,38 @@
+---
+const achievements = [
+    {
+        result: 'Top 100 worldwide',
+        program: 'Infosys HackWithInfy',
+        date: '2026',
+        description: 'Cleared two three-hour coding rounds and earned a fully sponsored trip to the four-day Grand Finale at the Infosys Pune Development Centre.',
+    },
+    {
+        result: 'Top 75 in India',
+        program: 'Code with Cisco 2026',
+        date: 'July 2026',
+        description: 'Invited to the Cisco Bangalore office as a finalist and recognized for problem-solving and programming skills.',
+    },
+    {
+        result: 'Completed Phases 1 & 2',
+        program: 'Visteon Scholar Program',
+        date: 'Jan 2026 — Nov 2026',
+        description: 'Selected as a Scholar Trainee in a competitive mentorship program for engineering undergraduates.',
+    },
+    {
+        result: 'Finalist',
+        program: 'InnovaHack',
+        date: '2026',
+        description: 'Led the team that built TrustLine to verify AI agent permissions and keep a tamper-evident audit trail.',
+    },
+    {
+        result: 'Top 40 of 25,000+',
+        program: 'Puch.AI Hackathon',
+        date: 'Dec 2025',
+        description: 'Placed on the usage leaderboard with an automated web research MCP server that gives AI agents real-time scraping capabilities.',
+    },
+];
+---
+
 <section id="achievements" class="reveal border-t border-neutral-200 dark:border-white/5">
   <div class="max-w-7xl mx-auto px-6">
     <h2 class="text-sm md:text-base font-bold text-neutral-500 uppercase tracking-widest mb-16">
@@ -10,52 +45,20 @@
                 <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
                 Achievements
             </h3>
-            <div class="relative border-l border-neutral-300 dark:border-white/10 ml-3">
-                <!-- Achievement Item 1 -->
-                <div class="relative pl-8 group mb-12">
-                    <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 bg-neutral-400 dark:bg-neutral-800 border border-neutral-400 dark:border-neutral-600 rounded-full group-hover:bg-emerald-500 dark:group-hover:bg-emerald-500 group-hover:border-emerald-500 dark:group-hover:border-emerald-500 transition-all"></div>
-                    
-                    <div class="flex flex-col mb-2">
-                        <h4 class="text-lg font-bold text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            Code with Cisco 2026
+            <ul class="grid gap-4 md:grid-cols-2">
+                {achievements.map(({ result, program, date, description }) => (
+                    <li class="rounded-2xl border border-neutral-200 bg-white/60 p-5 sm:p-6 dark:border-white/10 dark:bg-white/5">
+                        <h4 class="text-xl font-bold tracking-tight text-emerald-700 sm:text-2xl dark:text-emerald-400">
+                            {result}
                         </h4>
-                        <span class="text-sm font-mono text-neutral-500 mt-1">July 2026</span>
-                    </div>
-                    <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed text-sm max-w-2xl">
-                        Finalist (one of the top 75 from all over India, invited to the Cisco Bangalore office for the event), recognized for outstanding problem-solving and programming skills.
-                    </p>
-                </div>
-
-                <!-- Achievement Item 2 -->
-                <div class="relative pl-8 group mb-12">
-                    <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 bg-neutral-400 dark:bg-neutral-800 border border-neutral-400 dark:border-neutral-600 rounded-full group-hover:bg-emerald-500 dark:group-hover:bg-emerald-500 group-hover:border-emerald-500 dark:group-hover:border-emerald-500 transition-all"></div>
-                    
-                    <div class="flex flex-col mb-2">
-                        <h4 class="text-lg font-bold text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            Puch.AI Hackathon
-                        </h4>
-                        <span class="text-sm font-mono text-neutral-500 mt-1">Dec 2025</span>
-                    </div>
-                    <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed text-sm max-w-2xl">
-                        Built an automated web research MCP server that equips AI agents with real-time scraping capabilities, securing a top-40 leaderboard position among 25,000+ competitors.
-                    </p>
-                </div>
-
-                <!-- Achievement Item 3 -->
-                <div class="relative pl-8 group">
-                    <div class="absolute -left-[5px] top-2 w-2.5 h-2.5 bg-neutral-400 dark:bg-neutral-800 border border-neutral-400 dark:border-neutral-600 rounded-full group-hover:bg-emerald-500 dark:group-hover:bg-emerald-500 group-hover:border-emerald-500 dark:group-hover:border-emerald-500 transition-all"></div>
-                    
-                    <div class="flex flex-col mb-2">
-                        <h4 class="text-lg font-bold text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            Visteon Scholar Program
-                        </h4>
-                        <span class="text-sm font-mono text-neutral-500 mt-1">Jan 2026 — Present</span>
-                    </div>
-                    <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed text-sm max-w-2xl">
-                        Advancing to Phase 2 of the Visteon Scholar Program, a competitive mentorship initiative for engineering UGs.
-                    </p>
-                </div>
-            </div>
+                        <div class="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                            <p class="text-sm font-semibold text-neutral-900 dark:text-white">{program}</p>
+                            <span class="font-mono text-xs text-neutral-600 dark:text-neutral-400">{date}</span>
+                        </div>
+                        <p class="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{description}</p>
+                    </li>
+                ))}
+            </ul>
         </div>
 
         <div>
@@ -64,6 +67,19 @@
                 Certifications
             </h3>
             <div class="grid md:grid-cols-2 gap-4">
+                <a href="/certificates/udemy-web-developer-bootcamp-2026.png" target="_blank" rel="noopener" class="block p-6 rounded-2xl bg-neutral-50 dark:bg-white/5 border border-neutral-100 dark:border-white/5 hover:border-emerald-500/30 hover:bg-emerald-50/50 dark:hover:bg-emerald-900/10 transition-all group">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors pr-4">
+                            The Web Developer Bootcamp 2026
+                        </h4>
+                        <svg aria-hidden="true" class="w-5 h-5 text-neutral-400 group-hover:text-emerald-500 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    </div>
+                    <p class="text-sm text-neutral-500 dark:text-neutral-400">Udemy · Colt Steele</p>
+                    <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+                        <time datetime="2026-10-29">Oct 29, 2026</time> · 74 hours
+                    </p>
+                </a>
+
                 <a href="https://www.skills.google/public_profiles/24c4c1c2-bc59-4523-b9a9-d15de4665448/badges/8980113" target="_blank" class="block p-6 rounded-2xl bg-neutral-50 dark:bg-white/5 border border-neutral-100 dark:border-white/5 hover:border-emerald-500/30 hover:bg-emerald-50/50 dark:hover:bg-emerald-900/10 transition-all group">
                     <div class="flex justify-between items-start mb-2">
                         <h4 class="font-bold text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors pr-4">
